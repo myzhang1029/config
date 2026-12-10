@@ -212,6 +212,9 @@ if __is_a_command aria2c; then
     alias wget="aria2c -x16"
 fi
 
+## ssh
+alias issh='ssh -o ControlMaster=no'
+
 ## Python
 alias ipy='ipython'
 
@@ -220,6 +223,7 @@ alias g="git"
 
 ## Linux
 alias saferun='systemd-run -p PrivateDevices=yes -p ReadWritePaths=$PWD -p PrivateTmp=yes -p ProtectSystem=strict -p CapabilityBoundingSet= -dt'
+alias listening='sudo ss -Htlnp | awk '"'"'{addr=$4; port=addr; sub(/^.*:/, "", port); sub(/:[^:]*$/, "", addr); printf "%-5s %-48s %s\n", port, addr, $6}'"'"' | sort -h'
 
 ## macOS
 ### remove the "unsafe" notice of an app
